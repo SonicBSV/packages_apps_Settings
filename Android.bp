@@ -84,6 +84,7 @@ android_library {
         "androidx.preference_preference-ktx",
         "androidx.recyclerview_recyclerview",
         "androidx.window_window",
+        "android-support-annotations",
         "com.google.android.material_material",
         "setupcompat",
         "setupdesign",
@@ -119,6 +120,7 @@ android_library {
     ],
 
     libs: [
+        "androidx.window.sidecar",
         "telephony-common",
         "ims-common",
     ],
@@ -138,11 +140,14 @@ android_app {
     system_ext_specific: true,
     privileged: true,
     required: [
+        "androidx.window.sidecar",
         "privapp_whitelist_com.android.settings",
         "settings-platform-compat-config",
     ],
     static_libs: ["Settings-core"],
+    libs: ["androidx.window.sidecar"],
     uses_libs: ["org.apache.http.legacy"],
+    optional_uses_libs: ["androidx.window.sidecar"],
     resource_dirs: [],
     optimize: {
         proguard_flags_files: ["proguard.flags"],
