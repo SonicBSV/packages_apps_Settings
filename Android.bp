@@ -147,7 +147,10 @@ android_app {
     static_libs: ["Settings-core"],
     libs: ["androidx.window.sidecar"],
     uses_libs: ["org.apache.http.legacy"],
-    optional_uses_libs: ["androidx.window.sidecar"],
+    optional_uses_libs: [
+        "androidx.window.extensions",
+        "androidx.window.sidecar",
+    ],
     resource_dirs: [],
     optimize: {
         proguard_flags_files: ["proguard.flags"],
